@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Irfan Hossain | Futuristic AI Agency</title>
+    <meta name="description" content="AI & Full-Stack Automation Agency — Flutter, React.js, Next.js, Node.js, AI Chatbots, Voice Agents, Mobile Apps, SaaS MVP. We solve every problem with AI + futuristic mindset.">
+    <meta name="keywords" content="AI agency, chatbot development, voice agent, Flutter, React.js, Next.js, Node.js, mobile apps, SaaS MVP, OpenAI, automation">
+    <meta name="author" content="Irfan Hossain">
+    
+    <!-- Calendly Widget -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Futuristic Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Animated Gradient Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 50%, #0a0a0a 0%, #050510 50%, #000000 100%);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glassmorphism Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; text-shadow: 0 0 20px rgba(6,182,212,0.5); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #a1a1aa;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #06b6d4;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(6,182,212,0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #06b6d4;
+            padding: 14px 32px;
+            border-radius: 40px;
+            color: #06b6d4;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: rgba(6,182,212,0.1);
+            box-shadow: 0 0 20px rgba(6,182,212,0.3);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 24px;
+            transition: 0.3s;
+        }
+
+        .glass-card:hover {
+            border-color: #06b6d4;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Sections */
+        .section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            background: linear-gradient(135deg, #ffffff, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+        /* Service Items */
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .price {
+            color: #06b6d4;
+            font-weight: 700;
+        }
+
+        /* Portfolio Cards */
+        .portfolio-image {
+            height: 180px;
+            background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(139,92,246,0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* Tech Stack Tags */
+        .tech-tag {
+            background: rgba(6,182,212,0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #06b6d4;
+            display: inline-block;
+            margin: 4px;
+        }
+
+        /* Forms */
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6,182,212,0.2);
+        }
+
+        /* Hidden Pages */
+        .hidden {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 60px;
+            color: #71717a;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            .navbar { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; gap: 20px; }
+            .section-title { font-size: 28px; }
+            h1 { font-size: 32px !important; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg"></div>
+<canvas id="particle-canvas"></canvas>
+
+<div class="container">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">IRFAN HOSSAIN</div>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+            <a href="#" onclick="showPage('services')" id="nav-services">Services</a>
+            <a href="#" onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</a>
+            <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+            <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+            <a href="#" onclick="showPage('book')" id="nav-book">Book</a>
+        </div>
+    </nav>
+
+    <!-- ========== HOME PAGE ========== -->
+    <div id="page-home" class="page animate">
+        <div class="section" style="text-align: center; padding: 60px 0;">
+            <h1 style="font-size: 56px; font-weight: 800; line-height: 1.2;">
+                Build <span style="background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent;">Automated Systems</span><br>
+                That Work While You Sleep
+            </h1>
+            <p style="font-size: 20px; color: #a1a1aa; margin: 24px auto; max-width: 600px;">
+                AI Chatbots • Voice Agents • Flutter Apps • React.js • Next.js • SaaS MVPs
+            </p>
+            <button class="btn-primary" onclick="showPage('book')">🚀 Free AI Audit →</button>
+            
+            <div style="display: flex; justify-content: center; gap: 48px; margin-top: 60px; flex-wrap: wrap;">
+                <div><div style="font-size: 36px; font-weight: 800; color: #06b6d4;">50+</div><div style="color: #71717a;">Projects Delivered</div></div>
+                <div><div style="font-size: 36px; font-weight: 800; color: #06b6d4;">24/7</div><div style="color: #71717a;">Automated Support</div></div>
+                <div><div style="font-size: 36px; font-weight: 800; color: #06b6d4;">3x</div><div style="color: #71717a;">Faster Delivery</div></div>
+            </div>
+        </div>
+
+        <!-- 5 Automated Systems -->
+        <div class="section">
+            <h2 class="section-title">⚙️ The 5 Automated Systems</h2>
+            <div class="grid-4">
+                <div class="glass-card" style="text-align: center;"><div style="font-size: 48px;">🎨</div><h3>Branding System</h3><p style="color:#a1a1aa; font-size:14px;">Build authority with premium visuals</p></div>
+                <div class="glass-card" style="text-align: center;"><div style="font-size: 48px;">🎯</div><h3>Lead Generation</h3><p style="color:#a1a1aa; font-size:14px;">Clients come to you automatically</p></div>
+                <div class="glass-card" style="text-align: center;"><div style="font-size: 48px;">📝</div><h3>Content System</h3><p style="color:#a1a1aa; font-size:14px;">Grow audience on autopilot</p></div>
+                <div class="glass-card" style="text-align: center;"><div style="font-size: 48px;">💰</div><h3>Sales System</h3><p style="color:#a1a1aa; font-size:14px;">Convert leads into clients</p></div>
+                <div class="glass-card" style="text-align: center;"><div style="font-size: 48px;">🚚</div><h3>Delivery System</h3><p style="color:#a1a1aa; font-size:14px;">Faster results, happier clients</p></div>
+            </div>
+        </div>
+
+        <!-- Trending Tech Stack -->
+        <div class="section">
+            <h2 class="section-title">🔥 Trending Tech Stack 2026</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+                <span class="tech-tag">Flutter</span><span class="tech-tag">React.js</span><span class="tech-tag">Next.js</span><span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Firebase</span>
+                <span class="tech-tag">Supabase</span><span class="tech-tag">OpenAI API</span><span class="tech-tag">Claude API</span><span class="tech-tag">Gemini API</span>
+                <span class="tech-tag">Tailwind CSS</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Docker</span><span class="tech-tag">Vercel</span>
+                <span class="tech-tag">AWS</span><span class="tech-tag">Python</span><span class="tech-tag">Django</span><span class="tech-tag">FastAPI</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SERVICES PAGE ========== -->
+    <div id="page-services" class="page hidden">
+        <div class="section">
+            <h1 class="section-title">⚡ What I Build</h1>
+            
+            <!-- Mobile Apps -->
+            <h2 style="font-size: 24px; margin: 32px 0 20px; color: #06b6d4; border-left: 3px solid #06b6d4; padding-left: 16px;">📱 Mobile Application Services</h2>
+            <div class="grid-2">
+                <div class="glass-card"><div class="service-item"><span>Flutter Mobile App (iOS & Android)</span><span class="price">$1,800+</span></div>
+                <div class="service-item"><span>React Native App</span><span class="price">$1,800+</span></div>
+                <div class="service-item"><span>Booking & Appointment App</span><span class="price">$1,500+</span></div>
+                <div class="service-item"><span>Delivery & Logistics App</span><span class="price">$2,200+</span></div>
+                <div class="service-item"><span>E-commerce Marketplace App</span><span class="price">$2,500+</span></div></div>
+                <div class="glass-card"><div class="service-item"><span>Fintech & Banking App</span><span class="price">$3,000+</span></div>
+                <div class="service-item"><span>Healthcare & Telemedicine</span><span class="price">$2,800+</span></div>
+                <div class="service-item"><span>Real Estate Property App</span><span class="price">$2,200+</span></div>
+                <div class="service-item"><span>On-Demand Service App</span><span class="price">$2,000+</span></div>
+                <div class="service-item"><span>Social Media / Gaming App</span><span class="price">$3,500+</span></div></div>
+            </div>
+
+            <!-- Web Development -->
+            <h2 style="font-size: 24px; margin: 40px 0 20px; color: #06b6d4; border-left: 3px solid #06b6d4; padding-left: 16px;">💻 Website & Web Development</h2>
+            <div class="grid-2">
+                <div class="glass-card"><div class="service-item"><span>React.js / Next.js Website</span><span class="price">$800+</span></div>
+                <div class="service-item"><span>Vue.js / Angular App</span><span class="price">$900+</span></div>
+                <div class="service-item"><span>Full-Stack SaaS Platform</span><span class="price">$2,500+</span></div>
+                <div class="service-item"><span>AI Landing Page (High Conversion)</span><span class="price">$600+</span></div>
+                <div class="service-item"><span>E-commerce Website (Shopify/Custom)</span><span class="price">$1,200+</span></div></div>
+                <div class="glass-card"><div class="service-item"><span>Corporate & Portfolio Website</span><span class="price">$700+</span></div>
+                <div class="service-item"><span>Dashboard & Analytics Platform</span><span class="price">$1,500+</span></div>
+                <div class="service-item"><span>Real-Time Application</span><span class="price">$1,800+</span></div>
+                <div class="service-item"><span>PWA & SEO-Optimized Site</span><span class="price">$900+</span></div>
+                <div class="service-item"><span>Node.js / Express Backend</span><span class="price">$1,000+</span></div></div>
+            </div>
+
+            <!-- AI & Automation -->
+            <h2 style="font-size: 24px; margin: 40px 0 20px; color: #06b6d4; border-left: 3px solid #06b6d4; padding-left: 16px;">🤖 AI & Automation Services</h2>
+            <div class="grid-2">
+                <div class="glass-card"><div class="service-item"><span>AI Chatbot (GPT-4 / Claude / Gemini)</span><span class="price">$997</span></div>
+                <div class="service-item"><span>AI Voice Agent (Phone/WhatsApp)</span><span class="price">$1,497</span></div>
+                <div class="service-item"><span>OpenAI / Claude API Integration</span><span class="price">$800+</span></div>
+                <div class="service-item"><span>AI SaaS MVP (7-Day Launch)</span><span class="price">$2,500</span></div>
+                <div class="service-item"><span>Business Automation (Make/n8n/Zapier)</span><span class="price">$1,200/mo</span></div></div>
+                <div class="glass-card"><div class="service-item"><span>AI Content Generation System</span><span class="price">$900+</span></div>
+                <div class="service-item"><span>Lead Generation Automation</span><span class="price">$1,500+</span></div>
+                <div class="service-item"><span>AI-Powered CRM</span><span class="price">$2,000+</span></div>
+                <div class="service-item"><span>RAG Systems & Fine-Tuned LLMs</span><span class="price">$3,000+</span></div></div>
+            </div>
+
+            <!-- Branding -->
+            <h2 style="font-size: 24px; margin: 40px 0 20px; color: #06b6d4; border-left: 3px solid #06b6d4; padding-left: 16px;">🎨 Branding & Design</h2>
+            <div class="grid-2">
+                <div class="glass-card"><div class="service-item"><span>SaaS Pitch Deck (Investor-Ready)</span><span class="price">$500</span></div>
+                <div class="service-item"><span>Startup Visual Identity & Logo</span><span class="price">$350+</span></div>
+                <div class="service-item"><span>UI/UX Design (Figma to Code)</span><span class="price">$600+</span></div>
+                <div class="service-item"><span>Complete Brand Guidelines</span><span class="price">$400</span></div></div>
+            </div>
+
+            <div style="text-align: center; margin: 48px 0;">
+                <button class="btn-primary" onclick="showPage('book')">🎯 Get a Custom Quote →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PORTFOLIO PAGE ========== -->
+    <div id="page-portfolio" class="page hidden">
+        <div class="section">
+            <h1 class="section-title">✨ Recent Work</h1>
+            <div class="grid-2">
+                <div class="glass-card"><div class="portfolio-image">💬</div><h3>Real Estate AI Agent</h3><p style="color:#a1a1aa;">WhatsApp chatbot that increased lead capture by 320%</p><div><span class="tech-tag">OpenAI</span><span class="tech-tag">WhatsApp API</span><span class="tech-tag">Node.js</span></div></div>
+                <div class="glass-card"><div class="portfolio-image">📱</div><h3>Salon Booking App</h3><p style="color:#a1a1aa;">Flutter app with 4.9 stars on App Store — 15+ salons</p><div><span class="tech-tag">Flutter</span><span class="tech-tag">Firebase</span><span class="tech-tag">Stripe</span></div></div>
+                <div class="glass-card"><div class="portfolio-image">🎙️</div><h3>Dental Clinic Voice AI</h3><p style="color:#a1a1aa;">Saves 40 hours/week for receptionists</p><div><span class="tech-tag">ElevenLabs</span><span class="tech-tag">Twilio</span><span class="tech-tag">Calendly</span></div></div>
+                <div class="glass-card"><div class="portfolio-image">🚀</div><h3>Content Repurposer AI</h3><p style="color:#a1a1aa;">SaaS acquired 500+ paying users in 3 months</p><div><span class="tech-tag">Next.js</span><span class="tech-tag">OpenAI</span><span class="tech-tag">Supabase</span></div></div>
+                <div class="glass-card"><div class="portfolio-image">🛵</div><h3>Food Delivery Platform</h3><p style="color:#a1a1aa;">5,000+ deliveries completed</p><div><span class="tech-tag">Flutter</span><span class="tech-tag">Node.js</span><span class="tech-tag">Socket.io</span></div></div>
+                <div class="glass-card"><div class="portfolio-image">📊</div><h3>E-commerce Analytics Dashboard</h3><p style="color:#a1a1aa;">Used by 50+ online stores</p><div><span class="tech-tag">React</span><span class="tech-tag">Chart.js</span><span class="tech-tag">PostgreSQL</span></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ABOUT PAGE ========== -->
+    <div id="page-about" class="page hidden">
+        <div class="section">
+            <h1 class="section-title">👋 About Me</h1>
+            <div class="grid-2">
+                <div class="glass-card">
+                    <p style="line-height: 1.8; font-size: 16px;">Hi, I'm <strong style="color:#06b6d4;">Irfan Hossain</strong> — an AI Automation Entrepreneur helping startups and businesses build intelligent systems that run on autopilot.</p>
+                    <p style="line-height: 1.8; margin-top: 20px;">My background is in <strong>sales and business growth</strong>, not just coding. That means I build solutions that drive revenue — not just fancy technology.</p>
+                    <p style="line-height: 1.8; margin-top: 20px;">I've helped <strong>50+ clients</strong> across real estate, healthcare, e-commerce, fintech, and SaaS launch AI chatbots, voice agents, mobile apps, and complete automation workflows.</p>
+                </div>
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 16px;">🎯 My Philosophy</h3>
+                    <div class="service-item">Productized Services</div>
+                    <div class="service-item">Fixed Pricing — No Surprises</div>
+                    <div class="service-item">7-Day Delivery for Most Projects</div>
+                    <div class="service-item">No Endless Discovery Calls</div>
+                    <div class="service-item">AI-Powered Solutions for Every Problem</div>
+                    <div class="service-item">Futuristic Mindset, Practical Execution</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CONTACT PAGE ========== -->
+    <div id="page-contact" class="page hidden">
+        <div class="section">
+            <h1 class="section-title">📬 Get In Touch</h1>
+            <div class="grid-2">
+                <div class="glass-card">
+                    <h3>📞 Direct Contact</h3>
+                    <div class="service-item">📧 <strong>Email:</strong> irfanhossainovo@gmail.com</div>
+                    <div class="service-item">💬 <strong>WhatsApp:</strong> +880 1759773982</div>
+                    <div class="service-item">🔗 <strong>LinkedIn:</strong> /in/irfanhossain</div>
+                    <div class="service-item">🐦 <strong>X (Twitter):</strong> @irfanhossain</div>
+                    <div class="service-item">🌐 <strong>Website:</strong> irfanai.us.kg</div>
+                </div>
+                <div class="glass-card">
+                    <h3>📝 Send a Message</h3>
+                    <form id="contact-form" onsubmit="sendMessage(event)">
+                        <input type="text" placeholder="Your Name" id="name" required>
+                        <input type="email" placeholder="Your Email" id="email" required>
+                        <select id="service">
+                            <option value="">Select Service</option>
+                            <option>AI Chatbot</option>
+                            <option>AI Voice Agent</option>
+                            <option>Flutter Mobile App</option>
+                            <option>React/Next.js Website</option>
+                            <option>SaaS MVP</option>
+                            <option>Business Automation</option>
+                            <option>Pitch Deck / Branding</option>
+                        </select>
+                        <textarea rows="4" placeholder="Tell me about your project..." id="message" required></textarea>
+                        <button type="submit" class="btn-primary" style="width: 100%;">📨 Send Message</button>
+                    </form>
+                </div>
+            </div>
+            <p style="font-size: 14px; color: #71717a; text-align: center; margin-top: 24px;">⏱️ I reply within 2 hours</p>
+        </div>
+    </div>
+
+    <!-- ========== BOOK MEETING PAGE ========== -->
+    <div id="page-book" class="page hidden">
+        <div class="section" style="text-align: center;">
+            <h1 class="section-title">📅 Free 15-Min AI Audit</h1>
+            <div class="glass-card" style="max-width: 500px; margin: 0 auto;">
+                <p style="margin-bottom: 24px; color: #a1a1aa;">Let's discuss your automation needs. No pressure, just strategy.</p>
+                <button class="btn-primary" onclick="openCalendly()" style="width: 100%;">📆 Schedule Your Call →</button>
+                <p style="font-size: 12px; color: #71717a; margin-top: 20px;">Pick a time that works for you. Timezone handled automatically.</p>
+                <p style="font-size: 12px; color: #71717a; margin-top: 12px;">📧 irfanhossainovo@gmail.com | 💬 +880 1759773982</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 Irfan Hossain — AI & Full-Stack Automation Agency</p>
+        <p style="font-size: 12px; margin-top: 8px;">Solving every problem with AI + futuristic mindset</p>
+    </div>
+</div>
+
+<script>
+    // Page Navigation
+    function showPage(pageName) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.add('hidden');
+        });
+        document.getElementById(`page-${pageName}`).classList.remove('hidden');
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.remove('active');
+        });
+        document.getElementById(`nav-${pageName}`).classList.add('active');
+        
+        window.scrollTo(0, 0);
+    }
+
+    // Contact Form Handler
+    function sendMessage(event) {
+        event.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('message').value;
+        
+        const whatsappNumber = "8801759773982";
+        const whatsappMessage = `Hello Irfan!%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Service:* ${service}%0A*Message:* ${message}`;
+        
+        window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+        
+        alert(`Thank you ${name}! I'll respond within 2 hours via WhatsApp.`);
+        document.getElementById('contact-form').reset();
+    }
+
+    // Calendly Handler
+    function openCalendly() {
+        // Replace with your actual Calendly link
+        alert("📅 Book your free AI audit:\n\nClick OK to go to Calendly\n\nOr WhatsApp me directly at +880 1759773982");
+        window.open("https://calendly.com/", "_blank");
+    }
+
+    // Particle Animation (Futuristic Effect)
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    
+    let particles = [];
+    
+    function initParticles() {
+        particles = [];
+        for (let i = 0; i < 100; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+                color: `rgba(6, 182, 212, ${Math.random() * 0.5})`
+            });
+        }
+    }
+    
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let p of particles) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+            
+            p.x += p.speedX;
+            p.y += p.speedY;
+            
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+        }
+        requestAnimationFrame(animateParticles);
+    }
+    
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+    });
+    
+    resizeCanvas();
+    initParticles();
+    animateParticles();
+
+    // Default page
+    showPage('home');
+</script>
+</body>
+</html>
